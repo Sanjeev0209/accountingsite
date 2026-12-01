@@ -86,6 +86,18 @@
         // Function to hide the div
         function closeAlert() {
             document.getElementById("customAlert").style.display = "none";
+            selectedDoctor = null;
+            selectedSpl = null;
+            selectedDate = null;
+            selectedTime = null;
+            currentMonth = today.getMonth();
+            currentYear = today.getFullYear();
+
+            document.getElementById("doctorSelect").value = "";
+            document.getElementById("specializationList").innerHTML =
+                '<span class="no-spl">Select doctor</span>';
+            document.getElementById("timeSelect").value = "";
+            renderCalendar();
         }
   
 // ==========================================
@@ -248,31 +260,31 @@ function selectSpecialization(
 // ==========================================
 // SHOW SELECTED DETAILS
 // ==========================================
-function updateSelectedDetails() {
-    const box =
-        document.getElementById(
-            "selectedDetails"
-        );
-    const doctorName =
-        selectedDoctor
-            ? selectedDoctor.name
-            : "Not Selected";
-    const spl =
-        selectedSpl
-            ? selectedSpl
-            : "Not Selected";
-    box.innerHTML = `
-        Doctor:
-        <strong>
-            ${doctorName}
-        </strong>
-        <br><br>
-        Department:
-        <strong>
-            ${spl}
-        </strong>
-    `;
-}
+// function updateSelectedDetails() {
+//     const box =
+//         document.getElementById(
+//             "selectedDetails"
+//         );
+//     const doctorName =
+//         selectedDoctor
+//             ? selectedDoctor.name
+//             : "Not Selected";
+//     const spl =
+//         selectedSpl
+//             ? selectedSpl
+//             : "Not Selected";
+//     box.innerHTML = `
+//         Doctor:
+//         <strong>
+//             ${doctorName}
+//         </strong>
+//         <br><br>
+//         Department:
+//         <strong>
+//             ${spl}
+//         </strong>
+//     `;
+// }
 // ==========================================
 // CALENDAR
 // ==========================================
@@ -515,6 +527,7 @@ function bookAppointment() {
         "\nTime: " +
         appointment.time
     );
+    closeAlert()
 }      
 // ==========================================
 // START
@@ -525,9 +538,3 @@ displayTimeSlots();
 
 
 
-function closeAlert() {
-    // 1000 milliseconds = 1 second
-    setTimeout(function() {
-        window.location.reload();
-    }, 100);
-}

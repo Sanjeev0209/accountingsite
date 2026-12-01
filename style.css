@@ -1274,21 +1274,41 @@ footer {
 
 
 .appointment-card {
-            width: 420px;
-            max-width: 100%;
+            position: relative;
+            width: min(550px, calc(100vw - 32px));
+            max-width: 550px;
             margin: auto;
             background: white;
-            padding: 20px;
+            padding: 22px;
             border-radius: 15px;
             box-shadow: 0 5px 25px rgba(0,0,0,0.12);
         }
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--color-text-dark);
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .popup-close:hover {
+            background: #e6f7f1;
+        }
         .appointment-card h2{
             margin: 0;
-            color: #0062DD;
+            color: var(--color-text-dark);
         }
         .title {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #edf0ef;
         }
         /* ==============================
            DOCTOR + DEPARTMENT
@@ -1296,25 +1316,26 @@ footer {
         .doctor-section {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            gap: 12px;
             border: 1px solid #ddd;
             border-radius: 10px;
-            overflow: hidden;
-            width: 380px;
+            width: 100%;
+            padding: 6px;
 
         }
         .doctor-box {
-            padding: 5px;
+            padding: 5px 10px 5px 5px;
             border-right: 1px solid #ddd;
         }
         .specialization-box {
-            padding: 5px;
-            width: 150px;
+            padding: 5px 5px 5px 10px;
+            min-width: 0;
         }
         .doctor-box h3,
         .specialization-box h3 {
             font-size: 14px;
             margin-bottom: 5px;
-            color: #0062DD;
+            color: var(--color-text-dark);
         }
         /* DOCTOR DROPDOWN */
         #doctorSelect {
@@ -1326,6 +1347,11 @@ footer {
             font-size: 13px;
             cursor: pointer;
         }
+ 
+        .time-box select :hover{
+            background: var(--color-primary-mint);
+            
+        } 
         /* DEPARTMENT */
         .specialization-list {
             display: flex;
@@ -1343,12 +1369,13 @@ footer {
             font-size: 12px;
         }
         .spl-btn:hover {
-            border-color: #2563eb;
+            border-color:  var(--color-primary-mint);
         }
         .spl-btn.active {
-            background: #2563eb;
-            color: white;
-            border-color: #2563eb;
+            background:  var(--color-primary-mint);
+            color: var(--color-primary-dark);
+            font-weight: 600;
+            border-color:  var(--color-primary-mint);
         }
         .no-spl {
             color: #999;
@@ -1373,15 +1400,15 @@ footer {
         .booking-section {
             margin-top: 10px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            width: 410px;
+            grid-template-columns: minmax(0, 1.2fr) minmax(200px, 0.8fr);
+            gap: 16px;
+            width: 100%;
         }
         /* CALENDAR */
         .calendar-box {
             border: 1px solid #ddd;
             border-radius: 10px;
-            padding: 5px;
+            padding: 8px;
         }
         .calendar-header {
             display: flex;
@@ -1393,7 +1420,7 @@ footer {
             width: 20px;
             height: 20px;
             border: none;
-            background: #2563eb;
+            background: var(--color-text-dark);
             color: white;
             border-radius: 5px;
             cursor: pointer;
@@ -1420,8 +1447,8 @@ footer {
             gap: 2px;
         }
         .day {
-            height: 20px;
-            width: 20px;
+            height: 24px;
+            width: 100%;
             border: none;
             background: white;
             border-radius: 5px;
@@ -1429,17 +1456,19 @@ footer {
             font-size: 11px;
         }
         .day:hover:not(:disabled) {
-            background: #e8f0ff;
+            background:var(--color-primary-dark);
+            color: white;
         }
         .day:disabled {
             color: #ccc;
             cursor: not-allowed;
         }
+          
         .day.today {
-            border: 1px solid #2563eb;
+            border: 1px solid  var(--color-primary-dark);
         }
         .day.selected {
-            background: #2563eb;
+            background: var(--color-text-dark);
             color: white;
         }
         /* ==============================
@@ -1448,12 +1477,12 @@ footer {
         .time-box {
             border: 1px solid #ddd;
             border-radius: 10px;
-            padding: 5px;
-            width: 150px;
+            padding: 14px;
+            width: auto;
         }
         .time-box h3 {
             font-size: 14px;
-            margin-bottom: 5px;
+            margin: 0 0 10px;
         }
         #timeSelect {
             width: 100%;
@@ -1468,39 +1497,65 @@ footer {
            BOOK BUTTON
         ============================== */
         .book-btn {
-            width: 100%;
+            flex: 1 1 0;
+            max-width: 200px;
             margin-top: 5px;
             padding: 5px;
+            height: 30px;
             border: none;
             border-radius: 8px;
-            background: #0062DD;
+            background:  var(--color-text-dark);
             color: white;
-            font-size: 15px;
+            font-size: 12px;
             cursor: pointer;
         }
         .book-btn:hover {
-            background: #128238;
+            background: var(--color-primary-mint);
+            color: var(--color-text-dark);
+            font-weight: 600;
         }
         @media screen and (max-width: 500px) {
             .booking-section {
                 grid-template-columns: 1fr;
             }
             .appointment-card{
-                width: 300px;
+                width: calc(100vw - 24px);
+                padding: 26px 16px 20px;
             }
             .doctor-section{
-                width: 250px;
+                width: 100%;
             }
             .doctor-box{
-                width: 120px;
+                min-width: 0;
             }
             .specialization-box{
-                width: 130px;
+                width: auto;
+                min-width: 0;
             }
             .calendar-box{
-                width: 250px;
+                width: 100%;
             }
             .time-box{
-                width: 200px;
+                width: 100%;
+            }
+            .doctor-section {
+                gap: 6px;
+                padding: 6px;
+            }
+            .doctor-box {
+                padding-right: 6px;
+            }
+            .specialization-box {
+                padding-left: 6px;
             }
         }
+
+        .popupbtn{
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding-top: 14px;
+            width: 100%;
+        }
+
+

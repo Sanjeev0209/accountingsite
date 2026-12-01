@@ -226,6 +226,7 @@
 
     <div id="customAlert">
          <div class="appointment-card">
+        <button class="popup-close" type="button" aria-label="Close appointment popup" onclick="closeAlert()">&times;</button>
         <h2 class="title">
             Book Appointment
         </h2>
@@ -240,6 +241,7 @@
                 </h3>
                 <select
                     id="doctorSelect"
+                    class="doctorSelect"
                     onchange="selectDoctor()"
                 >
                     <option value="">
@@ -330,13 +332,14 @@
             </div>
         </div>
         <!-- BOOK -->
-        <button
-            class="book-btn"
-            onclick="bookAppointment()"
-        >
+         <div class="popupbtn">
+        <button class="book-btn" onclick="bookAppointment()">
             Book Appointment
         </button>
-        <button class="book-btn" onclick="closeAlert()">Close</button>
+        <button class="book-btn" type="button" onclick="closeAlert()">
+            Close
+        </button>
+        </div>
     </div>
         
     </div>
